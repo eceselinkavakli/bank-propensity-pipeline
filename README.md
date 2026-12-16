@@ -36,8 +36,8 @@ the approach on similar data.
 4. **Timeline sweep** — observation/performance window combinations (3–8 months
    observation × 1–4 months performance) are swept and scored by PR-AUC and lift@10%
    to find the most predictive time horizon, rather than assuming one upfront.
-5. **Champion model** — a LightGBM classifier trained on the best time window,
-   calibrated with isotonic/sigmoid regression so predicted probabilities are usable
+5. **Champion model** — a LightGBM classifier trained on the chosen time window,
+   calibrated with sigmoid (Platt) scaling so predicted probabilities are usable
    directly in expected-value math (not just for ranking).
 6. **Multi-channel budget deployment** — a dynamic LTV function (higher for
    wealthier customers) combined with channel-specific costs (Direct Mail vs. Digital)
@@ -63,12 +63,16 @@ as the production champion to avoid overfitting to a narrow historical slice:
 
 | Metric | Value |
 |---|---|
-| Contacts selected | 2,952 |
-| Total spend | $4,998.60 |
-| Total projected expected value | $19,191.17 |
-| Average ROAS | 37.5x |
-| Buyers captured | 124 / 308 (40.3%) |
-| Channel split | 32.9% Digital · 67.1% Direct Mail |
+| Contacts selected | 2,943 |
+| Total spend | $4,998.15 |
+| Total projected expected value | $28,612.38 |
+| Average ROAS | 47.6x |
+| Buyers captured | 179 / 315 (56.8%) |
+| Channel split | 32.7% Digital · 67.3% Direct Mail |
+
+These figures come from re-running the full pipeline in order with the 6/4 champion.
+An earlier run, made before the champion window was fixed, reported 37.5x ROAS and
+124 of 308 buyers; 308 is the size of the 8/4 window's test set, not the champion's.
 
 ![Budget sensitivity](./budget_sensitivity.png)
 

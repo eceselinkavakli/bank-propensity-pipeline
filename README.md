@@ -7,6 +7,8 @@ at a model score.
 
 ![Champion model performance](./champion_model_performance.png)
 
+**Course:** Machine Learning — Bologna Business School (2026). This was a team project.
+
 ## Overview
 
 Retail banks often target cross-sell campaigns using arbitrary cutoffs (e.g. "top 10%
@@ -63,16 +65,21 @@ as the production champion to avoid overfitting to a narrow historical slice:
 
 | Metric | Value |
 |---|---|
-| Contacts selected | 2,943 |
-| Total spend | $4,998.15 |
-| Total projected expected value | $28,612.38 |
-| Average ROAS | 47.6x |
-| Buyers captured | 179 / 315 (56.8%) |
-| Channel split | 32.7% Digital · 67.3% Direct Mail |
+| Contacts selected | 2,973 |
+| Total spend | $4,999.65 |
+| Total projected expected value | $22,329.93 |
+| Average ROAS | 42.5x |
+| Buyers captured | 138 / 315 (43.8%) |
+| Channel split | 33.4% Digital · 66.6% Direct Mail |
 
-These figures come from re-running the full pipeline in order with the 6/4 champion.
-An earlier run, made before the champion window was fixed, reported 37.5x ROAS and
-124 of 308 buyers; 308 is the size of the 8/4 window's test set, not the champion's.
+These figures come from running the notebook top to bottom with the 6/4 champion
+(LightGBM 4.6, scikit-learn 1.5). An earlier run, made before the champion window was
+fixed, reported 37.5x ROAS and 124 of 308 buyers; 308 is the size of the 8/4 window's
+test set, not the champion's.
+
+**Active customer base (March 2019 scoring)** — the same $5,000 budget selects 3,047
+customers (1,069 Digital, 1,978 Direct Mail) with a projected EV of $19,390.14
+(36.2x ROAS).
 
 ![Budget sensitivity](./budget_sensitivity.png)
 
@@ -108,8 +115,16 @@ receptive to a new product offer than dormant accounts.
 ## How to run
 
 1. Point the four `CONFIG["data_paths"]` entries in the notebook at your own client,
-   product, transfer, and wealth CSVs (same schema as described in the notebook's
-   data-ingestion section).
+   product, transfer, and wealth CSVs (by default they are read from `../data/`, with
+   the same schema as described in the notebook's data-ingestion section).
 2. Run all cells top to bottom. The timeline sweep and champion training take a few
    minutes; deployment scoring and budget optimization run near-instantly once the
-   champion model is trained.
+   champion model is trained. The rolling backtest and the 6/4 stability check are in
+   an appendix at the end, so they do not overwrite the champion results.
+3. The results above were produced with LightGBM 4.6 and scikit-learn 1.5. Newer
+   scikit-learn releases no longer accept `cv="prefit"` in `CalibratedClassifierCV`,
+   and other LightGBM versions can shift the calibrated EV/ROAS figures slightly.
+
+## Team
+
+Ece Selin Kavakli, Jovan Jezdic, Damon Joseph Caron, Pierpaolo Foddai, Almaz Smagulov
